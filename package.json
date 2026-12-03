@@ -1,0 +1,39 @@
+{
+  "name": "market-sentiment",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SPY & QQQ market sentiment dashboard (local Node backend + React)",
+  "main": "server.js",
+  "bin": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "build": "esbuild app.jsx --bundle --minify --outfile=public/app.js --format=iife --platform=browser --target=es2019 --jsx=automatic --define:process.env.NODE_ENV=\\\"production\\\"",
+    "watch": "esbuild app.jsx --bundle --sourcemap --outfile=public/app.js --watch",
+    "package": "npm run build && pkg . --out-path dist"
+  },
+  "pkg": {
+    "assets": [
+      "public/**/*"
+    ],
+    "targets": [
+      "node18-win-x64"
+    ],
+    "outputPath": "dist"
+  },
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "express": "^5.3.0",
+    "jsdom": "^31.3.0",
+    "node-cron": "^4.6.0",
+    "puppeteer": "^26.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "pkg": "^5.8.1"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "puppeteer@26.3.0": true
+  }
+}
